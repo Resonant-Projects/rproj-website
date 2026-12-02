@@ -137,7 +137,7 @@
     "@types/react": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.71.2",
     "@typescript-eslint/parser": "^8.71.2",
-    "astro-compress": "2.4.3",
+    "astro-compress": "2.4.4",
     "astro-eslint-parser": "^3.2.0",
     "axe-core": "^4.14.0",
     "eslint": "^10.12.0",

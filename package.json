@@ -16,7 +16,7 @@
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.5",
+      "version": ">=1.5.0",
       "onFail": "download"
     }
   },
@@ -40,11 +40,11 @@
     "check:tokens": "node scripts/check-file-tokens.mjs --all",
     "prepare": "node scripts/install-git-hooks.mjs",
     "fix": "bun run lint:fix && bun run format:fix",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
-    "format": "prettier --check .",
-    "format:fix": "prettier -w .",
-    "typecheck": "astro sync && tsc --noEmit",
+    "lint": "bun scripts/require-bun-version.mjs && bun lint --no-script",
+    "lint:fix": "bun scripts/require-bun-version.mjs && bun lint --no-script --fix",
+    "format": "bun fmt --check",
+    "format:fix": "bun fmt",
+    "typecheck": "astro sync && bun check --no-script",
     "test:e2e": "bunx playwright test",
     "test:unit": "bun test --pass-with-no-tests \"src/**/*.test.ts\" \"src/**/*.test.tsx\" \"tests/unit/**/*.test.ts\" \"tests/unit/**/*.test.tsx\"",
     "visual-verify": "bun run puppeteer:install && node scripts/visual-verification.js",
